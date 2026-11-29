@@ -53,14 +53,7 @@ final class Magaza {
                 while (it.hasNext()) { JSONObject x = apps.optJSONObject(it.next()); if (x != null && a.getPackageName().equals(x.optString("paket"))) { ben = x; break; } }
                 if (ben == null) return;                                       // bu uygulama mağazada değil
                 long apk = ben.optLong("apkMs", 0);
-                Matcher m = Pattern.compile("github\\.com/([^/]+)/([^/]+)/releases/download/([^/]+)/([^/?#]+)").matcher(ben.optString("url"));
-                if (m.find()) {                                                // GitHub'daki gerçek APK zamanı (mağaza da buna bakar)
-                    JSONObject r = new JSONObject(oku("https://api.github.com/repos/" + m.group(1) + "/" + m.group(2) + "/releases/tags/" + m.group(3)));
-                    for (int i = 0; r.optJSONArray("assets") != null && i < r.optJSONArray("assets").length(); i++) {
-                        JSONObject as = r.optJSONArray("assets").optJSONObject(i);
-                        if (as != null && Uri.decode(m.group(4)).equals(as.optString("name"))) { long z = iso(as.optString("updated_at")); if (z > 0) apk = z; }
-                    }
-                }
+                // (2026-11-29) Yalnızca mağazanın ONAYLADIĞI sürüm (apkMs) esas alınır; GitHub'daki onaylanmamış derleme güncelleme istemez.
                 PackageInfo pi = a.getPackageManager().getPackageInfo(a.getPackageName(), 0);
                 if (apk <= 0 || pi.lastUpdateTime >= apk - 120000) return;     // güncel
                 final SharedPreferences sp = a.getSharedPreferences("magaza", Context.MODE_PRIVATE);
