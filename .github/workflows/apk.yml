@@ -6,6 +6,10 @@ on:
     branches: [main]
     paths: [android/**, .github/workflows/apk.yml, index.html, kumanda.py, sw.js, manifest.webmanifest, ikon-*.png]
   workflow_dispatch:
+    inputs:
+      yeni_anahtar:
+        description: "Yalnizca bilerek: evet yazilirsa sifreli anahtar yoksa YENI imza anahtari uretilir (telefonlarda yeniden kurulum gerekir)"
+        default: hayir
 permissions:
   contents: write
 jobs:
@@ -30,6 +34,10 @@ jobs:
             exit 1
           fi
           D="$RUNNER_TEMP/imza.jks"
+          if [ ! -f android/imza.jks.enc ] && [ "${{ github.event.inputs.yeni_anahtar }}" != "evet" ]; then
+            echo "::error::Sifreli imza anahtari (android/imza.jks.enc) bulunamadi. Silindiyse git gecmisinden geri getir. Yeni anahtar uretmek guncelleme zincirini koparir; bilerek isteniyorsa elle calistirip yeni_anahtar=evet sec."
+            exit 1
+          fi
           if [ ! -f android/imza.jks.enc ]; then
             keytool -genkeypair -keystore "$D" -storetype PKCS12 -storepass:env PAROLA -keypass:env PAROLA -alias imza \
               -keyalg RSA -keysize 4096 -validity 20000 -dname "CN=Azat, O=Azat, C=TR" >/dev/null
