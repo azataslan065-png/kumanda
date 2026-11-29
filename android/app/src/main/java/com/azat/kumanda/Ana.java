@@ -58,6 +58,8 @@ public class Ana extends Activity {
         setContentView(kok);
 
         WebSettings s = w.getSettings();
+
+        Yakinlastirma.kur(w);   // iki parmakla yakınlaştırma kapalı (bkz. Yakinlastirma)
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
@@ -70,13 +72,14 @@ public class Ana extends Activity {
         w.setOverScrollMode(View.OVER_SCROLL_NEVER);
         w.addJavascriptInterface(new Kopruk(), "KumandaApp");
         w.setWebViewClient(new WebViewClient() {
+            @Override public void onPageCommitVisible(WebView v, String u) { super.onPageCommitVisible(v, u); Yakinlastirma.engelle(v); }
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
                 if ("127.0.0.1".equals(u.getHost()) || "localhost".equals(u.getHost())) return false;
                 try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) { }
                 return true;   // diğer bağlantılar (TOD, GitHub sayfası…) tarayıcıda açılır
             }
-            @Override public void onPageFinished(WebView v, String url) { yukleniyor.setVisibility(View.GONE); }
+            @Override public void onPageFinished(WebView v, String url) { Yakinlastirma.engelle(v); yukleniyor.setVisibility(View.GONE); }
         });
         paylasimAl(getIntent());
         sayfayiAc();
