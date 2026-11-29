@@ -4,3 +4,6 @@ android/.gradle/
 android/app/src/main/python/kumanda.py
 __pycache__/
 *.pyc
+
+*.jks
+*.keystore

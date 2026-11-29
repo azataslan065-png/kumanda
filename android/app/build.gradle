@@ -20,11 +20,16 @@ android {
     }
     signingConfigs {
         imza {
-            // Anahtar depoda durur: her derleme aynı imzayı taşır, yeni APK eskisinin üstüne kurulur.
-            storeFile file('../kumanda.jks')
-            storePassword 'kumanda'
-            keyAlias 'kumanda'
-            keyPassword 'kumanda'
+            /* (2026-11-29) İmza anahtarı depoda AÇIK durmaz (depo herkese açık). GitHub Actions, depodaki şifreli
+               android/imza.jks.enc dosyasını IMZA_PAROLASI gizli değeriyle çözüp geçici bir dosyaya yazar; yol ve
+               parola buraya ortam değişkeniyle gelir. Parola hiçbir dosyada yoktur. */
+            def dosya = System.getenv('IMZA_DOSYA'), parola = System.getenv('IMZA_PAROLA')
+            if (dosya && parola) {
+                storeFile file(dosya)
+                storePassword parola
+                keyAlias 'imza'
+                keyPassword parola
+            }
         }
     }
     buildTypes { release { minifyEnabled false; signingConfig signingConfigs.imza } }

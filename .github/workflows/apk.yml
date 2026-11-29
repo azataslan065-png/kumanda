@@ -19,9 +19,36 @@ jobs:
         with: { python-version: '3.12' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.14.3' }
+      - name: Imza anahtari
+        # (2026-11-29) Anahtar depoda yalnızca şifreli durur (android/imza.jks.enc). Parola: depo ayarlarındaki IMZA_PAROLASI gizli değeri.
+        # Şifreli anahtar yoksa ilk derlemede yenisi üretilir, şifrelenip depoya eklenir. Parola hiçbir yere yazılmaz.
+        env:
+          PAROLA: ${{ secrets.IMZA_PAROLASI }}
+        run: |
+          if [ -z "$PAROLA" ] || [ ${#PAROLA} -lt 12 ]; then
+            echo "::error::IMZA_PAROLASI gizli degeri yok ya da 12 karakterden kisa. Depo > Settings > Secrets and variables > Actions > New repository secret."
+            exit 1
+          fi
+          D="$RUNNER_TEMP/imza.jks"
+          if [ ! -f android/imza.jks.enc ]; then
+            keytool -genkeypair -keystore "$D" -storetype PKCS12 -storepass:env PAROLA -keypass:env PAROLA -alias imza \
+              -keyalg RSA -keysize 4096 -validity 20000 -dname "CN=Azat, O=Azat, C=TR" >/dev/null
+            openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in "$D" -out android/imza.jks.enc -pass env:PAROLA
+            git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add android/imza.jks.enc && git commit -q -m "Sifreli imza anahtari eklendi [kök-onay]" && git push -q
+          else
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in android/imza.jks.enc -out "$D" -pass env:PAROLA
+          fi
+          echo "::add-mask::$PAROLA"
+          echo "IMZA_DOSYA=$D" >> $GITHUB_ENV
+          echo "IMZA_PAROLA=$PAROLA" >> $GITHUB_ENV
       - name: Derle
         working-directory: android
         run: gradle assembleRelease --no-daemon --console=plain
+      - name: Imzayi dogrula
+        run: |
+          if ls android/app/build/outputs/apk/*/*unsigned*.apk android/app/build/outputs/apk/*/*/*unsigned*.apk 2>/dev/null | grep -q .; then echo "::error::APK imzasiz"; exit 1; fi
+          rm -f "$IMZA_DOSYA"
       - name: Yayinla
         env:
           GH_TOKEN: ${{ github.token }}
