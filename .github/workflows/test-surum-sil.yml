@@ -1,0 +1,14 @@
+# Bir kerelik: GitHub'daki test APK sürümünü (test) siler (dağıtım yalnızca Uygulama Merkezi'nden).
+name: Test surumunu sil
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/test-surum-sil.yml]
+permissions:
+  contents: write
+jobs:
+  sil:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: ${{ github.token }} }
+        run: gh release delete "test" -R "$GITHUB_REPOSITORY" -y --cleanup-tag && echo "SILINDI test"
