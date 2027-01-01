@@ -17,3 +17,17 @@ Komutu alan, senaryo ne olursa olsun:
 Devralan önce `wip/` dallarına, son kayıtlara ve `DEVAM.md` dosyasına bakar, en baştan başlamaz, kaldığı yerden sürdürür. `SIRA` satırında kendi adı yoksa işe başlamadan AZAT'a sorar; böylece ikisi aynı anda aynı işe dokunmaz.
 
 Bu kural AZAT'ın bütün depolarında ve açacağı yeni depolarda geçerlidir. Yeni depo açılınca bu dosya oraya da eklenir.
+
+## Proje Panosu (AZAT, 1 Ocak 2027)
+
+Bu kural hem Claude hem Claude Duet için, bütün sohbetlerde ve bütün depolarda geçerlidir; sonradan açılanlar dahildir. AZAT'ın hatırlatmasını bekleme.
+
+**İşe başlamadan önce** panonun güncel talimatını oku: Artifact aracıyla `read_file`, slug `b2e4dcff-be91-48f7-a0b0-e7e047392151`, dosya `TALIMAT.md`. Talimat zamanla değişir, eski kopyaya güvenme. Pano: https://claude.ai/artifact/P6FksGq3Pzg6LoYvKQTvV6
+
+1. Başlarken `karar` koleksiyonunda bu projeye ait, işlenmemiş kararlara bak ve uygula.
+2. Yapılacak işi ve adımlarını panoya yaz; iş sürerken canlı çubuğu güncelle.
+3. Her adım bitince fotoğrafı, ilgili videoyu ve kısa açıklamayı o anda panoya koy; sona bırakma. Aynı dosyaları sohbete de gönder.
+4. Rutin pano güncellemesi için AZAT'a onay sorma, kendin yap. Kök ve canlı sürüme geçiş ile silme için onay yine gerekir.
+5. Panodaki "Uygulama APK" düğmesine yalnız test APK'sı bağlanır, kök sürüm bağlanmaz.
+
+Artifact aracı bu oturumda yoksa bunu AZAT'a açıkça söyle; panoya yazılmış gibi davranma. Yeni depo açılınca bu dosya oraya da eklenir.
