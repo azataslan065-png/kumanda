@@ -27,6 +27,7 @@ Bu kural hem Claude hem Claude Duet için, bütün sohbetlerde ve bütün depola
 1. Başlarken `karar` koleksiyonunda bu projeye ait, işlenmemiş kararlara bak ve uygula.
 2. Yapılacak işi ve adımlarını panoya yaz; iş sürerken canlı çubuğu güncelle.
 3. Her adım bitince fotoğrafı, ilgili videoyu ve kısa açıklamayı o anda panoya koy; sona bırakma. Aynı dosyaları sohbete de gönder.
+   Çalışma adımlarının içinde açıp baktığın ara ve deneme görüntüleri de (kare, levha, ekran görüntüsü, video) buna dahildir: hiçbiri yalnız adım akışında kalmaz, baktığın anda sohbete dosya olarak gönderilir ve panoya konur. Fotoğrafın videosu varsa birlikte gider. Şifre ya da kişisel bilgi görünen görüntü paylaşılmaz.
 4. Rutin pano güncellemesi için AZAT'a onay sorma, kendin yap. Kök ve canlı sürüme geçiş ile silme için onay yine gerekir.
 5. Panodaki "Uygulama APK" düğmesine yalnız test APK'sı bağlanır, kök sürüm bağlanmaz.
 
