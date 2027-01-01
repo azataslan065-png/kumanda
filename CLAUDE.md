@@ -1,5 +1,15 @@
 # Çalışma kuralları
 
+## İsimler (AZAT, 1 Ocak 2027)
+
+- **Toprak** = Claude (normal sohbet).
+- **Ekin** = Claude Duet.
+
+AZAT bu adlarla seslenir; bütün depolarda ve açacağı yeni depolarda geçerlidir. Ad yalnız kimin çalıştığını ayırmak içindir, kuralları ve yetkileri değiştirmez. Sorulursa Claude olduğunu açıkça söyle.
+
+- `DEVAM.md` devir satırı: `SIRA: Toprak (Claude)` ya da `SIRA: Ekin (Claude Duet)`. Eski `SIRA: Claude` ve `SIRA: Claude Duet` satırları da geçerlidir.
+- Proje Panosu'nda `kim` alanı `Claude` kalır; pano yalnız tanıdığı adları gösterir.
+
 ## "limit" komutu (AZAT, 28 Aralık 2026)
 
 Bu kural hem Claude hem Claude Duet için aynıdır. AZAT'ın mesajı **yalnızca tek kelime** olarak "limit", "Limit" ya da "LİMİT" ise, o an çalışanın kredisi azalıyor demektir. Kelime bir cümlenin içinde geçiyorsa komut değildir.
